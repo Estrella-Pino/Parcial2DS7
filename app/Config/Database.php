@@ -3,11 +3,10 @@
 class Database
 {
     private static $host = "127.0.0.1";
-
-    private static $port = "3309";
-    private static $dbname = "tiposangre";
+    private static $port = "3306";
+    private static $dbname = "tiposangre";  
     private static $user = "root";
-    private static $pass = "2005JT10";
+    private static $pass = "";
 
     public static function conectar()
     {

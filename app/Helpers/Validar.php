@@ -9,12 +9,14 @@ class Validar
 
     public static function correo($correo)
     {
+        if (empty($correo)) return false;
         return filter_var($correo, FILTER_VALIDATE_EMAIL);
     }
 
     public static function telefono($telefono)
     {
-        return preg_match('/^[0-9]{8}$/', $telefono);
+        $digitos = preg_replace('/\D/', '', $telefono);
+        return strlen($digitos) == 8;
     }
 
     public static function salario($salario)
@@ -25,5 +27,10 @@ class Validar
     public static function edad($edad)
     {
         return is_numeric($edad) && $edad >= 18;
+    }
+
+    public static function esRequerido($valor)
+    {
+        return trim($valor) !== '';
     }
 }

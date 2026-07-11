@@ -1,0 +1,40 @@
+﻿# =============================================================
+# ARCHIVOS QUE NO SE SUBEN A GITHUB
+# =============================================================
+
+# Llaves privadas (NUNCA subir)
+config/llaves/
+*.pem
+*.key
+*.crt
+
+# Base de datos con datos reales
+*.sqlite
+*.db
+
+# Archivos temporales
+*.log
+*.tmp
+*.cache
+*.swp
+*.swo
+
+# Configuración local
+.env
+.env.local
+.env.*.local
+
+# Editores de código
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Archivos de prueba (opcional, subirlos si son necesarios)
+# test_*.php
+# diagnostico.php

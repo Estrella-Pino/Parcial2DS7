@@ -24,7 +24,318 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabl-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: 127.0.0.1:3306
+-- Tiempo de generación: 11-07-2026 a las 03:28:22
+-- Versión del servidor: 8.4.7
+-- Versión de PHP: 8.3.28
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `tiposangre`
+--
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `cat_estadocivil`
+--
+
+DROP TABLE IF EXISTS `cat_estadocivil`;
+CREATE TABLE IF NOT EXISTS `cat_estadocivil` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `cat_estadocivil`
+--
+
+INSERT INTO `cat_estadocivil` (`id`, `nombre`) VALUES
+(1, 'Seleccionar'),
+(2, 'Soltero (a)'),
+(3, 'Casado (a)'),
+(4, 'Divorciado (a)'),
+(5, 'Viudo (a)'),
+(6, 'Unido (a)');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cat_motivos_terminacion`
+--
+
+DROP TABLE IF EXISTS `cat_motivos_terminacion`;
+CREATE TABLE IF NOT EXISTS `cat_motivos_terminacion` (
+  `C_TERMINACION` int NOT NULL AUTO_INCREMENT,
+  `MOTIVO` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`C_TERMINACION`)
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `cat_motivos_terminacion`
+--
+
+INSERT INTO `cat_motivos_terminacion` (`C_TERMINACION`, `MOTIVO`) VALUES
+(1, 'JUBILACIÓN'),
+(2, 'RENUNCIA'),
+(3, 'DESTITUCIÓN LEY 7'),
+(4, 'PENSIONADO'),
+(5, 'DEFUNCIÓN'),
+(6, 'TERMINACIÓN DE CONTRATO'),
+(7, 'PRIVATIZACIÓN'),
+(8, 'ABANDONO DEL CARGO'),
+(9, 'AUSENCIA INJUSTIFICADA'),
+(10, 'EMBRIAGUEZ'),
+(11, 'EVALUACION INSATISFACTORIA'),
+(12, 'FALTA DE HONRADEZ'),
+(13, 'HURTO'),
+(14, 'INDICIPLINA'),
+(15, 'INMORALIDAD'),
+(16, 'NEGLIGENCIA'),
+(17, 'POR RECIBIR COIMA');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cat_ocupaciones`
+--
+
+DROP TABLE IF EXISTS `cat_ocupaciones`;
+CREATE TABLE IF NOT EXISTS `cat_ocupaciones` (
+  `C_OCUP` int NOT NULL AUTO_INCREMENT,
+  `OCUPACION` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `Activo` int DEFAULT '0',
+  PRIMARY KEY (`C_OCUP`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `cat_ocupaciones`
+--
+
+INSERT INTO `cat_ocupaciones` (`C_OCUP`, `OCUPACION`, `Activo`) VALUES
+(1, 'ABOGADO I', 1),
+(2, 'ADMINISTRADOR', 1),
+(3, 'ALBAÑIL', 1),
+(4, 'INGENIERO CIVIL', 1),
+(5, 'SECRETARIA I', 1),
+(6, 'SUPERVISOR', 1),
+(7, 'ANALISTA DE SISTEMA', 1),
+(8, 'CONTADOR', 1),
+(9, 'MECÁNICO', 1),
+(10, 'ELECTRICISTA', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cat_rutas`
+--
+
+DROP TABLE IF EXISTS `cat_rutas`;
+CREATE TABLE IF NOT EXISTS `cat_rutas` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `Nombre` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `cat_rutas`
+--
+
+INSERT INTO `cat_rutas` (`id`, `Nombre`) VALUES
+(1, 'Panamá Este'),
+(2, 'Panamá Oeste'),
+(3, 'Panamá Norte'),
+(4, 'Panamá Centro');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cat_sexo`
+--
+
+DROP TABLE IF EXISTS `cat_sexo`;
+CREATE TABLE IF NOT EXISTS `cat_sexo` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `cat_sexo`
+--
+
+INSERT INTO `cat_sexo` (`id`, `nombre`) VALUES
+(1, 'Seleccionar'),
+(2, 'Hombre'),
+(3, 'Mujer');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `cat_tipoempleado`
+--
+
+DROP TABLE IF EXISTS `cat_tipoempleado`;
+CREATE TABLE IF NOT EXISTS `cat_tipoempleado` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `Nombre` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Activo` int DEFAULT '0',
+  `Abreviatura` char(1) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `cat_tipoempleado`
+--
+
+INSERT INTO `cat_tipoempleado` (`id`, `Nombre`, `Activo`, `Abreviatura`) VALUES
+(1, 'Eventual', 1, 'E'),
+(2, 'Por Contrato', 1, 'C'),
+(3, 'Tiempo Probatorio', 1, 'T'),
+(4, 'Serv. Profesionales', 1, 'S'),
+(5, 'Práctica Profesional', 1, 'X'),
+(6, 'Permanente', 1, 'P'),
+(7, 'Interino', 1, 'I');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `colaboradores`
+--
+
+DROP TABLE IF EXISTS `colaboradores`;
+CREATE TABLE IF NOT EXISTS `colaboradores` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `identidad` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nombre` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `apellido` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `edad` int NOT NULL,
+  `sexo_id` int NOT NULL,
+  `tipo_sangre_id` int NOT NULL,
+  `nacionalidad` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ruta_id` int NOT NULL,
+  `correo` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `celular` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fecha_registro` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `identidad` (`identidad`),
+  UNIQUE KEY `correo` (`correo`),
+  KEY `fk_colab_sexo` (`sexo_id`),
+  KEY `fk_colab_sangre` (`tipo_sangre_id`),
+  KEY `fk_colab_ruta` (`ruta_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `colaboradores`
+--
+
+INSERT INTO `colaboradores` (`id`, `identidad`, `nombre`, `apellido`, `edad`, `sexo_id`, `tipo_sangre_id`, `nacionalidad`, `ruta_id`, `correo`, `celular`, `fecha_registro`) VALUES
+(1, '6-666-0001', 'Pedro', 'López', 29, 2, 6, 'Panameño', 4, 'pedro.lopez@test.com', '61234567', '2026-07-11 03:27:31');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `perfil_colaborador`
+--
+
+DROP TABLE IF EXISTS `perfil_colaborador`;
+CREATE TABLE IF NOT EXISTS `perfil_colaborador` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `colaborador_id` int NOT NULL,
+  `codigo_empleado` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ocupacion_id` int NOT NULL,
+  `tipo_empleado_id` int NOT NULL,
+  `salario` decimal(10,2) NOT NULL,
+  `planilla` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `fecha_inicio` date DEFAULT NULL,
+  `fecha_fin` date DEFAULT NULL,
+  `empleado_activo` enum('SI','NO') COLLATE utf8mb4_unicode_ci DEFAULT 'SI',
+  `cargo_activo` tinyint(1) DEFAULT '1',
+  `motivo_terminacion` int DEFAULT NULL,
+  `firma` longtext COLLATE utf8mb4_unicode_ci,
+  `fecha_creacion` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `codigo_empleado` (`codigo_empleado`),
+  KEY `fk_perfil_colaborador` (`colaborador_id`),
+  KEY `fk_perfil_ocupacion` (`ocupacion_id`),
+  KEY `fk_perfil_tipoempleado` (`tipo_empleado_id`),
+  KEY `fk_perfil_motivo` (`motivo_terminacion`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `perfil_colaborador`
+--
+
+INSERT INTO `perfil_colaborador` (`id`, `colaborador_id`, `codigo_empleado`, `ocupacion_id`, `tipo_empleado_id`, `salario`, `planilla`, `fecha_inicio`, `fecha_fin`, `empleado_activo`, `cargo_activo`, `motivo_terminacion`, `firma`, `fecha_creacion`) VALUES
+(1, 1, 'EMP015', 3, 5, 2600.00, '101', '2026-01-06', NULL, 'SI', 1, 9, '', '2026-07-11 03:27:31');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tiposangre`
+--
+
+DROP TABLE IF EXISTS `tiposangre`;
+CREATE TABLE IF NOT EXISTS `tiposangre` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `Nombre` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `tiposangre`
+--
+
+INSERT INTO `tiposangre` (`id`, `Nombre`) VALUES
+(1, 'O+'),
+(2, 'O-'),
+(3, 'A-'),
+(4, 'A+'),
+(5, 'B-'),
+(6, 'B+'),
+(7, 'AB-'),
+(8, 'AB+');
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `colaboradores`
+--
+ALTER TABLE `colaboradores`
+  ADD CONSTRAINT `fk_colab_ruta` FOREIGN KEY (`ruta_id`) REFERENCES `cat_rutas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_colab_sangre` FOREIGN KEY (`tipo_sangre_id`) REFERENCES `tiposangre` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_colab_sexo` FOREIGN KEY (`sexo_id`) REFERENCES `cat_sexo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `perfil_colaborador`
+--
+ALTER TABLE `perfil_colaborador`
+  ADD CONSTRAINT `fk_perfil_colaborador` FOREIGN KEY (`colaborador_id`) REFERENCES `colaboradores` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_perfil_motivo` FOREIGN KEY (`motivo_terminacion`) REFERENCES `cat_motivos_terminacion` (`C_TERMINACION`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_perfil_ocupacion` FOREIGN KEY (`ocupacion_id`) REFERENCES `cat_ocupaciones` (`C_OCUP`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_perfil_tipoempleado` FOREIGN KEY (`tipo_empleado_id`) REFERENCES `cat_tipoempleado` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+a para la tabla `cat_estadocivil`
 --
 
 DROP TABLE IF EXISTS `cat_estadocivil`;
